@@ -128,3 +128,66 @@
 @media(max-width:480px){.visit-toolbar h1{font-size:18px;padding:8px}.visit-toolbar .pill{font-size:11px;padding:7px}.visit-stage{min-height:250px;height:40vh}.visit-age{min-width:110px;max-width:65%}.visit-actor.stall-actor.chosen-actor{width:max(var(--vw),48%)}.visit-actor.crop-actor{width:max(var(--vw),13%)}.visit-name{font-size:9px;padding:2px 4px;max-width:64px}.plot-seeds{font-size:21px;min-width:32px;padding:3px;min-height:35px}.plot-seeds small{font-size:8px}.visit-stage .visit-actor .sprout{width:72%}.visit-questions .choice .pic{font-size:33px}}
 @media(min-width:801px){.visit-stage{width:min(1060px,100%,calc(52vh * 16 / 9));height:auto;aspect-ratio:16/9;min-height:260px;background-size:100% 100%}}
 @media(max-width:800px){.visit-stage{background-size:100% 100%;width:min(640px,100%);height:clamp(250px,41vh,390px)}}
+
+/* Pictures are scenery only: every pet in an activity is a single live sprite. */
+.scenery .atlas.home{background-image:url('assets/enclosures/home.webp');background-size:cover;background-position:center}
+.scenery .atlas.explore{background-image:url('assets/enclosures/pond.webp');background-size:cover;background-position:center}
+.scenery .atlas.garden{background-image:url('assets/enclosures/garden.webp');background-size:cover;background-position:center}
+.scenery .atlas.animals,.scenery .atlas.cow{background-image:url('assets/enclosures/cow.webp');background-size:cover;background-position:center}
+.scenery .atlas.hen{background-image:url('assets/enclosures/hen.webp');background-size:cover;background-position:center}
+.scenery .atlas.horse{background-image:url('assets/enclosures/horse.webp');background-size:cover;background-position:center}
+/* The map remains an illustrated play space; a quick, readable status strip
+   opens the full farm journal, and progress lives directly below the map. */
+.map-quick{position:relative;z-index:3;display:flex;justify-content:center;gap:7px;flex-wrap:wrap;max-width:min(100%,950px);margin:10px auto 3px}
+.quick-chip{background:#fffaf0ed;color:#345639;padding:8px 13px;border:1px solid #fff;border-radius:17px;box-shadow:0 4px 12px #2b4b3030;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:116px;min-height:48px}
+.quick-chip span{font-size:15px;white-space:nowrap}.quick-chip small{font-size:12px;font-weight:700;color:#7b7759}
+.home-progress{background:#e9f1d9;padding:25px max(16px,calc((100vw - 1120px)/2)) 32px;color:#36563c}
+.home-progress-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px}
+.home-progress-title h2{font:700 clamp(24px,3vw,35px)/1.15 var(--serif);margin:0}.home-progress-title p{margin:5px 0 0;color:#5f704e;font-size:15px}
+.progress-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(1120px,100%);position:relative;z-index:1}
+.progress-group{padding:14px;background:#fffbefee;border:2px solid #fff;border-radius:25px;box-shadow:0 6px 20px #304b2e24;min-width:0}
+.progress-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1px 0 8px}
+.progress-group-head h3{margin:0;font:700 clamp(20px,2.8vw,27px)/1.1 var(--serif);color:#3d6040}
+.small-pill{font-size:13px;min-height:37px;padding:6px 12px}
+.progress-row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#f7f3df;padding:9px;margin:7px 0;border-radius:15px;border:1px solid #e7dfc6;min-height:77px}
+.progress-row:hover{background:#fff0cb}.progress-ready{background:#fff2ca;border-color:#e5cd83}
+.progress-portrait{display:grid;place-items:center;position:relative;width:61px;height:61px;flex:none;background:#e5edce;border-radius:13px;overflow:hidden}
+.progress-portrait .growth-sprite,.progress-portrait .farm-adult-sprite{width:59px;height:59px;animation:none;filter:none}
+.progress-portrait .care-life{width:61px;height:61px;max-height:61px;animation:none;filter:none}
+.progress-portrait .seed-packet{width:43px;height:52px;border-width:1px;box-shadow:none;transform:none;line-height:1}
+.progress-portrait .seed-packet span{font-size:12px}.progress-portrait .seed-packet b{font-size:23px}.progress-portrait .seed-packet small{display:none}
+.progress-details{display:flex;flex:1;min-width:0;flex-direction:column;gap:6px}
+.progress-name{display:flex;align-items:center;gap:5px;justify-content:space-between;color:#42603d}.progress-name b{font-size:16px}.progress-name small{font-size:12px;color:#786c55;white-space:nowrap}
+.progress-details .growth-track{height:8px}.progress-status{font-size:13px;font-weight:800;color:#97722e}.progress-done{color:#4f7d43}
+.home-progress-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:17px}
+.hub-world{gap:11px}.hub-world .farm-heading{margin-top:13px}.hub-tabs{position:relative;z-index:2;width:min(1120px,100%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:7px;border-radius:22px;background:#fff9e9e9;box-shadow:var(--shadow)}
+.hub-tabs .pill{box-shadow:none;white-space:normal;background:#f4edd7;border:1px solid #fff;font-size:16px;justify-content:center;min-height:48px}
+.hub-tabs .active-visit{background:#e0edc4;color:#416740}
+.hub-task-summary{width:min(1120px,100%);position:relative;z-index:1;padding:15px 18px;border:2px solid white;border-radius:23px;background:#fff9e9ee;box-shadow:var(--shadow);display:flex;align-items:center;gap:16px;justify-content:space-between}
+.hub-task-summary>div{flex:1;min-width:0}.hub-task-summary h2{font:700 clamp(22px,3vw,30px)/1.1 var(--serif);margin:0;color:#3e6240}.hub-task-summary p{font-size:15px;margin:6px 0 9px;color:#797454}
+.task-big{font-size:48px;flex:none}
+.task-columns{width:min(1120px,100%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:start;z-index:1}
+.task-group{padding:13px;background:#fff9e9f4;border:2px solid white;border-radius:21px;box-shadow:var(--shadow)}
+.task-group h3{font:700 23px var(--serif);margin:0 0 10px;color:#426841}
+.task-row{display:flex;align-items:center;gap:9px;justify-content:flex-start;background:#f7f1dd;margin:7px 0;padding:10px;width:100%;border-radius:14px;text-align:left;min-height:61px}
+.task-row.task-finished{background:#e5edcf;color:#64804e}.task-icon{font-size:27px;flex:none}.task-row>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}.task-row b{font-size:16px}.task-row small{font-size:13px;color:#837252}.task-go{font-size:13px;font-weight:800;color:#62824b;flex:none}
+.hub-empty{color:#777957;font-size:14px;line-height:1.4}.hub-empty-panel{width:min(700px,100%);background:#fff9e9f4;border:2px solid white;text-align:center;border-radius:23px;padding:25px;position:relative;z-index:1}.hub-empty-panel>div{font-size:65px}.hub-empty-panel h2{margin:8px 0;font-family:var(--serif)}.hub-empty-panel p{font-size:16px}.hub-empty-panel .pill{margin:5px}
+.product-grid{width:min(1120px,100%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;position:relative;z-index:1}
+.product-card{background:#fff9e9;border:2px solid white;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);min-width:0}
+.product-art{height:135px;display:grid;place-items:center;background:radial-gradient(#fff6da,#e3edca);position:relative}
+.product-art .growth-sprite{width:128px;max-width:90%;animation:none}.product-emoji{font-size:70px}.product-count{position:absolute;right:8px;top:8px;font-size:15px;background:#fffaf0;color:#6d642f;border-radius:20px;padding:5px 9px;font-weight:800}
+.product-detail{padding:11px;display:flex;flex-direction:column;gap:7px}.product-detail h3{margin:0;font:700 22px var(--serif);color:#436642}.product-detail p{margin:0 0 4px;color:#777451;font-size:14px}.product-detail .pill{min-height:42px;justify-content:center;font-size:14px}.hub-footer-note{position:relative;z-index:1;padding:8px 14px;border-radius:18px;background:#fff9e9ed;color:#7d7353;font-size:13px;text-align:center}
+@media(max-width:800px){.map-quick{gap:5px;margin:7px 0 0}.quick-chip{min-width:0;padding:6px 9px;gap:1px;min-height:43px}.quick-chip span{font-size:12px}.quick-chip small{font-size:10px}.home-progress{padding:20px 12px}.home-progress-title{flex-wrap:wrap}.home-progress-title h2{font-size:27px}.progress-group{padding:10px;border-radius:20px}.progress-columns{gap:10px}.progress-name b{font-size:15px}.progress-name small{font-size:11px}.progress-group-head h3{font-size:20px}.task-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hub-tabs .pill{font-size:13px;min-height:45px;padding:7px}.hub-task-summary{padding:10px 12px;gap:9px}.task-big{font-size:36px}.hub-task-summary h2{font-size:21px}}
+@media(max-width:520px){.map-quick{max-width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.quick-chip{padding:5px 6px;border-radius:12px;min-height:36px}.quick-chip span{font-size:11px}.quick-chip small{font-size:10px}.progress-columns{grid-template-columns:1fr}.task-columns{grid-template-columns:1fr}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.market-summary{flex-wrap:wrap}.market-summary .pill{width:100%}.hub-task-summary p{font-size:13px}.product-art{height:114px}.product-art .growth-sprite{width:108px}.product-emoji{font-size:56px}.progress-portrait{width:57px;height:57px}.progress-row{min-height:66px;padding:6px}.home-progress-title p{font-size:14px}.map-world .spacer{min-height:160px}.map-world .girl-actor{max-height:24vh}}
+/* Each crop family has its own natural plot, including empty seed beds. */
+.carrot-place{background-image:url('assets/enclosures/carrot-patch.webp'),url('assets/enclosures/garden.webp')}
+.tomato-place{background-image:url('assets/enclosures/tomato-patch.webp'),url('assets/enclosures/garden.webp')}
+.strawberry-place{background-image:url('assets/enclosures/strawberry-patch.webp'),url('assets/enclosures/garden.webp')}
+.pumpkin-place{background-image:url('assets/enclosures/pumpkin-patch.webp'),url('assets/enclosures/garden.webp')}
+.corn-place{background-image:url('assets/enclosures/corn-patch.webp'),url('assets/enclosures/garden.webp')}
+.lettuce-place{background-image:url('assets/enclosures/lettuce-patch.webp'),url('assets/enclosures/garden.webp')}
+.garden-plots{width:min(1060px,100%);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;z-index:3;padding:5px;background:#fff9e7e8;border:1px solid white;border-radius:19px;box-shadow:0 6px 17px #313f2e30}
+.garden-plots .pill{padding:7px 8px;min-height:37px;font-size:13px;box-shadow:none;justify-content:center;gap:5px;border:1px solid #fff;background:#f4eccf;white-space:nowrap}
+.garden-plots .active-visit{background:#dcebc1;color:#426841;border-color:#fff}
+.plot-tab small{font-size:10px;background:#fff9db;color:#607347;border-radius:12px;padding:2px 5px}
+@media(max-width:700px){.garden-plots{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px}.garden-plots .pill{font-size:12px;min-height:36px;padding:5px 7px}.visit-result .pill{flex:1}.visit-stage .crop-actor.chosen-actor{width:max(var(--vw),28%)}}
