@@ -1,9 +1,9 @@
 /* Farm progress, daily checklist, harvest inventory and imaginary coin market. */
 let hubTab='progress',marketNotice='';
-const hubTabs={progress:['🌱','Farm Progress'],tasks:['📋','Daily Tasks'],inventory:['🧺','Inventory'],market:['🏪','Farm Market']};
+const hubTabs={progress:['🌱','Farm Progress'],tasks:['📋','Daily Tasks'],inventory:['🧺','Inventory'],market:['🏪','Farm Market'],book:['📖','Farm Book'],kitchen:['🍳','Kitchen']};
 function produceCatalog(){
  return {...Object.fromEntries(Object.entries(cropKinds).map(([key,k])=>[key,{name:k.name,icon:k.icon,price:Math.max(1,k.reward-1),art:k.cell}])),
- milk:{name:'Milk',icon:'🥛',price:animalKinds.cow.reward-1},eggs:{name:'Eggs',icon:'🥚',price:animalKinds.chicken.reward-1}};
+ milk:{name:'Milk',icon:'🥛',price:animalKinds.cow.reward-1},eggs:{name:'Eggs',icon:'🥚',price:animalKinds.chicken.reward-1},...Object.fromEntries(Object.entries(recipes).map(([id,r])=>[id,{name:r.name,icon:r.icon,price:recipePrice(r),photo:'assets/enclosures/recipe-'+id+'.webp'}]))};
 }
 function inventoryCount(key){return Math.max(0,Math.floor(Number(state.farm.inventory?.[key])||0))}
 function inventoryTotal(){return Object.keys(produceCatalog()).reduce((n,key)=>n+inventoryCount(key),0)}
@@ -19,7 +19,7 @@ const farmList=kind=>kind==='garden'?state.farm.crops:state.farm.animals;
 function farmTaskInfo(kind,item){
  const crop=kind==='garden',k=(crop?cropKinds:animalKinds)[item.type],task=crop?cropWork(item,k):animalWork(item,k);
  const title=crop?k.name:item.growth>=k.days?k.name:k.baby;
- const info={plant:['🌱','Plant seeds'],water:['💧','Needs water'],harvest:['🧺','Ready to harvest'],feed:[k.feedIcon||'🌾','Needs food'],collect:[k.produceIcon||'❤️',k.action||'Care for animal'],wait:['✓',crop?'Watered today':'Cared for today']}[task];
+ const info={plant:['🌱','Plant seeds'],water:['💧','Needs water'],harvest:['🧺','Ready to harvest'],feed:[k.feedIcon||'🌾','Needs food'],collect:[k.produceIcon||'❤️',k.action||'Care for animal'],wait:['✓',crop?(farmWeather().rain?'Watered by rain':'Watered today'):'Cared for today']}[task];
  return {kind,item,k,task,title,icon:info[0],status:info[1]};
 }
 function pendingFarm(kind){return farmList(kind).filter(a=>farmTaskInfo(kind,a).task!=='wait').length}
@@ -32,14 +32,14 @@ function farmDashboardQuick(){
 function progressRow(kind,item){
  const {k,task,title,icon,status}=farmTaskInfo(kind,item),crop=kind==='garden';
  const art=crop?cropArt(item,k):animalArt(item,k);
- return '<button class="progress-row '+(task==='harvest'||task==='collect'?'progress-ready':'')+'" data-act="visit:'+kind+':'+item.id+'" aria-label="'+esc(title+', '+status)+'"><span class="progress-portrait">'+art+'</span><span class="progress-details"><span class="progress-name"><b>'+esc(title)+'</b><small>'+item.growth+'/'+k.days+' growth days</small></span>'+growthBar(item.growth,k.days)+'<span class="progress-status '+(task==='wait'?'progress-done':'')+'">'+icon+' '+esc(status)+' · Age '+daysLabel(farmAge(item))+'</span></span></button>';
+ return '<button class="progress-row '+(task==='harvest'||task==='collect'?'progress-ready':'')+'" data-act="visit:'+kind+':'+item.id+'" aria-label="'+esc(title+', '+status)+'"><span class="progress-portrait">'+art+'</span><span class="progress-details"><span class="progress-name"><b>'+esc(title)+'</b><small>'+item.growth+'/'+k.days+' growth days</small></span>'+growthBar(item.growth,k.days)+'<span class="progress-status '+(task==='wait'?'progress-done':'')+'">'+icon+' '+esc(status)+' · Age '+daysLabel(farmAge(item))+(crop?'':' <span class="small-bond">'+hearts(bondKey(item))+'</span>')+'</span></span></button>';
 }
 function progressGroup(kind,limited=false){
  const list=farmList(kind),crop=kind==='garden',limit=limited?3:list.length;
  return '<section class="progress-group"><div class="progress-group-head"><h3>'+(crop?'🌱 My Garden':'🐄 My Animals')+'</h3>'+control('manage:'+kind,'View all','pill small-pill')+'</div>'+(list.length?list.slice(0,limit).map(a=>progressRow(kind,a)).join(''):'<p class="hub-empty">Nothing growing yet. Visit the Farm Shop.</p>')+(limited&&list.length>limit?control('hub:progress','Show '+(list.length-limit)+' more','pill small-pill'):'')+'</section>';
 }
 function dashboardHome(){
- return '<section class="home-progress" aria-label="Your farm progress"><div class="home-progress-title"><div><h2>My Farm Progress</h2><p>See how your little friends are growing.</p></div>'+control('hub:tasks','📋 Daily Tasks','pill')+'</div><div class="progress-columns">'+progressGroup('garden',true)+progressGroup('animals',true)+'</div><div class="home-progress-links">'+control('hub:inventory','🧺 Inventory · '+inventoryTotal(),'pill')+control('hub:market','🏪 Farm Market','pill next')+'</div></section>';
+ return '<section class="home-progress" aria-label="Your farm progress"><div class="home-progress-title"><div><h2>My Farm Progress</h2><p>See how your little friends are growing.</p></div>'+control('hub:tasks','📋 Daily Tasks','pill')+'</div><div class="progress-columns">'+progressGroup('garden',true)+progressGroup('animals',true)+'</div><div class="home-progress-links">'+control('hub:inventory','🧺 Inventory · '+inventoryTotal(),'pill')+control('hub:market','🏪 Farm Market','pill next')+control('hub:book','📖 Farm Book','pill')+control('hub:kitchen','🍳 Kitchen','pill')+'</div></section>';
 }
 function hubNav(){
  return '<nav class="hub-tabs" aria-label="Farm dashboard sections">'+Object.entries(hubTabs).map(([id,[icon,label]])=>control('hub:'+id,icon+' '+label,'pill hub-tab '+(hubTab===id?'active-visit':''))).join('')+'</nav>';
@@ -52,7 +52,7 @@ function tasksPane(){
 }
 function produceCard(key,k,sell){
  const count=inventoryCount(key);
- const art=k.art?cellArt(k.art):'<span class="product-emoji">'+k.icon+'</span>';
+ const art=k.photo?'<img class="product-photo" src="'+k.photo+'" alt="">':k.art?cellArt(k.art):'<span class="product-emoji">'+k.icon+'</span>';
  return '<article class="product-card"><div class="product-art">'+art+'<span class="product-count">× '+count+'</span></div><div class="product-detail"><h3>'+k.name+'</h3><p>'+ (sell?'🪙 '+k.price+' coins each':count===0?'Not collected yet':count+' in your basket')+'</p>'+(sell?'<button class="pill next" data-act="sell:'+key+'" '+(!count?'disabled':'')+'>Sell one · +'+k.price+'</button>'+(count>1?'<button class="pill" data-act="sellAll:'+key+'">Sell all · +'+count*k.price+'</button>':''):'')+'</div></article>';
 }
 function inventoryPane(sell){
@@ -61,9 +61,9 @@ function inventoryPane(sell){
  return '<section class="hub-task-summary market-summary"><span class="task-big">'+(sell?'🏪':'🧺')+'</span><div><h2>'+(sell?'Sell your farm produce':'Your harvest basket')+'</h2><p>'+inventoryTotal()+' items · '+(sell?saleValue()+' coins available from sales':'Keep your fruit, vegetables, milk, and eggs here.')+'</p></div>'+(sell?'<button class="pill next sell-all" data-act="sellAll:all" '+(!owned.length?'disabled':'')+'>Sell all · 🪙 '+saleValue()+'</button>':control('hub:market','🏪 Visit Market','pill next'))+'</section>'+(marketNotice?'<div class="farm-notice" role="status">'+esc(marketNotice)+'</div>':'')+(cards?'<div class="product-grid">'+cards+'</div>':'<section class="hub-empty-panel"><div>🧺</div><h2>Your market basket is empty</h2><p>Harvest a plant or collect milk or eggs to sell here.</p>'+control('manage:garden','Visit Garden','pill next')+control('manage:animals','Visit Animals','pill')+'</section>')+'<p class="hub-footer-note">Only imaginary farm coins. No real money or purchases.</p>';
 }
 function hubWorld(){
- const p=phases[state.phase],titles={progress:'Watch your plants and animals grow.',tasks:'Choose a little task and help your farm.',inventory:'See everything you have collected.',market:'Sell your produce and use farm coins in the shop.'};
- let body=hubTab==='progress'?'<div class="progress-columns">'+progressGroup('garden')+progressGroup('animals')+'</div>':hubTab==='tasks'?tasksPane():inventoryPane(hubTab==='market');
- return '<main class="world manage-world hub-world '+p.css+(!state.motion?' quiet':'')+'">'+scene()+header()+farmHeading(hubTabs[hubTab][1],titles[hubTab],control('shop','🌱 Farm Shop','pill next'))+hubNav()+body+'<div class="grow-footer"><span>Day '+state.day+' · '+p.name+'</span>'+control('map','Back to farm','pill next')+'</div></main>';
+ const p=phases[state.phase],titles={progress:'Watch your plants and animals grow.',tasks:'Choose a little task and help your farm.',inventory:'See everything you have collected.',market:'Sell your produce and use farm coins in the shop.',book:'Discover new words and special moments.',kitchen:'Cook simple things from your little farm.'};
+ let body=hubTab==='progress'?'<div class="progress-columns">'+progressGroup('garden')+progressGroup('animals')+'</div>':hubTab==='tasks'?tasksPane():hubTab==='book'?bookPane():hubTab==='kitchen'?kitchenPane():inventoryPane(hubTab==='market');
+ return '<main class="world manage-world hub-world '+p.css+(!state.motion?' quiet':'')+'">'+scene(hubTab==='kitchen'?'kitchen':undefined)+header()+farmHeading(hubTabs[hubTab][1],titles[hubTab],control('shop','🌱 Farm Shop','pill next'))+hubNav()+body+'<div class="grow-footer"><span>Day '+state.day+' · '+p.name+'</span>'+control('map','Back to farm','pill next')+'</div></main>';
 }
 function hubAction(action){
  if(action.startsWith('hub:')){const id=action.split(':')[1];if(!hubTabs[id])return true;hubTab=id;marketNotice='';page='hub';modal=null;render();window.scrollTo?.(0,0);return true}

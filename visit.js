@@ -15,9 +15,9 @@ const placeInfo={
 function visitList(){return visitKind==='garden'?state.farm.crops.filter(a=>a.type===visitType):state.farm.animals.filter(a=>a.type===visitType)}
 function openVisit(kind,id){
  const crop=kind==='garden',item=(crop?state.farm.crops:state.farm.animals).find(a=>a.id===id);if(!item)return;
- visitKind=kind;visitId=id;visitType=item.type;manageKind=kind;area=kind;page='visit';modal=null;pendingCare=null;careResult=null;
+ discover(item.type);save();visitKind=kind;visitId=id;visitType=item.type;manageKind=kind;area=kind;page='visit';modal=null;pendingCare=null;careResult=null;
  const k=(crop?cropKinds:animalKinds)[item.type],task=crop?cropWork(item,k):animalWork(item,k);
- if(task==='wait'){render();speak(crop?'Your plant has enough water today.':'Your little friend is happy and cared for.');return}
+ if(task==='wait'){render();speak(crop?(farmWeather().rain?'The rain is watering your plant today.':'Your plant has enough water today.'):'Your little friend is happy and cared for.');return}
  carePrompt(kind,id);
 }
 function openPlot(type){
@@ -67,7 +67,7 @@ function visitDeck(item){
  const c=pendingCare;
  if(c&&careResult)return '<div class="visit-result" role="status"><span class="result-icon">'+careResult.effect+'</span><div><strong>'+esc(careResult.message)+'</strong>'+(careResult.coins?'<p>🪙 +'+careResult.coins+' farm coins</p>':'')+'</div>'+(careResult.product?control('hub:inventory','🧺 Basket','pill'): '')+control('careClose','Continue','pill next visit-continue')+'</div>';
  if(c)return '<section class="visit-questions" aria-label="Care activity"><div class="visit-question"><h2>'+esc(c.q)+'</h2>'+control('careListen','🔊','listen','Listen to the question')+'</div><div class="care-choices">'+c.opts.map(([icon,label],idx)=>'<button class="choice '+(c.picked===idx?'try':'')+'" data-act="careAnswer:'+idx+'"><span class="pic">'+icon+'</span>'+esc(label)+'</button>').join('')+'</div><p class="visit-hint">'+(c.picked>=0?'Almost! Try another picture.':'Tap a picture to help your farm.')+'</p></section>';
- return '<div class="visit-result" role="status"><span class="result-icon">'+(item?'💚':'🌱')+'</span><div><strong>'+(item?'All cared for today!':'This patch is ready for a new seed!')+'</strong><p>'+(item?(visitKind==='garden'?'Come back tomorrow to help it grow.':'Your little friend is happy and healthy.'):'Choose another crop patch or visit the farm shop.')+'</p></div>'+(item?control('visitBack','Growth overview','pill next visit-continue'):control('shop','Buy seeds','pill next visit-continue'))+'</div>';
+ return '<div class="visit-result" role="status"><span class="result-icon">'+(item?'💚':'🌱')+'</span><div><strong>'+(item?'All cared for today!':'This patch is ready for a new seed!')+'</strong><p>'+(item?(visitKind==='garden'?(farmWeather().rain?'The rain is helping your plant grow today.':'Come back tomorrow to help it grow.'):'Your little friend is happy and healthy.'):'Choose another crop patch or visit the farm shop.')+'</p></div>'+(item?control('visitBack','Growth overview','pill next visit-continue'):control('shop','Buy seeds','pill next visit-continue'))+'</div>';
 }
 function visitWorld(){
  const p=phases[state.phase],crop=visitKind==='garden',info=placeInfo[visitType]||placeInfo.garden,list=visitList(),item=list.find(a=>a.id===visitId),k=item?(crop?cropKinds:animalKinds)[item.type]:null;
@@ -75,7 +75,8 @@ function visitWorld(){
  const ordered=item?[item,...list.filter(a=>a.id!==item.id)]:list;
  const selection=list.map(a=>{const def=(crop?cropKinds:animalKinds)[a.type];return control('visit:'+visitKind+':'+a.id,def.icon+' '+(crop?def.name:a.growth>=def.days?def.name:def.baby),'pill visit-tab '+(a.id===visitId?'active-visit':''),'Visit '+(crop?def.name:a.growth>=def.days?def.name:def.baby))}).join('');
  const age=item?'<div class="visit-age"><b>'+esc(title)+'</b><span>'+(crop&&!item.planted?'Not planted': 'Age '+daysLabel(farmAge(item)))+' · '+item.growth+' / '+k.days+' growth days</span>'+growthBar(item.growth,k.days)+'</div>':'';
- return '<main class="world visit-world '+p.css+(!state.motion?' quiet':'')+'">'+scene()+header()+'<div class="visit-toolbar">'+control('visitBack','⌂ &nbsp; Growth overview','pill')+'<h1>'+info.icon+' '+info.title+'</h1>'+control('map','Farm map','pill')+'</div>'+(crop?gardenPlotTabs():'')+'<section class="visit-stage '+info.className+'" aria-label="'+esc(info.title)+'">'+age+'<div class="visit-actors">'+ordered.map((a,i)=>visitActor(a,i,ordered.length)).join('')+'</div></section>'+(selection&&(!crop||list.length>1)?'<nav class="visit-tabs" aria-label="Choose your farm friend">'+selection+'</nav>':'')+visitDeck(item)+'<div class="fx"></div></main>';
+ const love=!crop&&item?control('love:'+item.id,'<span class="bond-hearts">'+hearts(bondKey(item))+'</span><small>Say hello</small>','pill visit-love','Say hello and build friendship'):'';
+ return '<main class="world visit-world '+p.css+(!state.motion?' quiet':'')+'">'+scene()+header()+'<div class="visit-toolbar">'+control('visitBack','⌂ &nbsp; Growth overview','pill')+'<h1>'+info.icon+' '+info.title+'</h1>'+control('map','Farm map','pill')+'</div>'+(crop?gardenPlotTabs():'')+'<section class="visit-stage '+info.className+'" aria-label="'+esc(info.title)+'">'+age+love+(crop&&farmWeather().rain?'<span class="plot-weather">🌧️ Rain waters your plants</span>':'')+'<div class="visit-actors">'+ordered.map((a,i)=>visitActor(a,i,ordered.length)).join('')+'</div></section>'+(selection&&(!crop||list.length>1)?'<nav class="visit-tabs" aria-label="Choose your farm friend">'+selection+'</nav>':'')+visitDeck(item)+'<div class="fx"></div></main>';
 }
 function visitAction(action){
  if(action.startsWith('plot:')){openPlot(action.split(':')[1]);return true}

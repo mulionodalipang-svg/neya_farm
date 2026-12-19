@@ -36,7 +36,7 @@ function lifeAction(action,target){
  if(!actor)return true;
  const img=actor.querySelector('img.life-sprite');
  const original=img?.dataset.pose,kind=img?.dataset.kind||parts[1];
- let name=livingNames[kind]||'little friend';
+ let name=livingNames[kind]||'little friend';if(kind==='dog'||kind==='fish'){discover(kind);bondCare(kind);save();}
  if(parts[1]==='animal'){
   const a=state.farm.animals.find(a=>a.id===Number(parts[2]));if(a){const k=animalKinds[a.type];name=(a.growth>=k.days?k.name:k.baby).toLowerCase()}
  }
