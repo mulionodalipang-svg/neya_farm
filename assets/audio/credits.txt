@@ -1,0 +1,2 @@
+Neya’s Little Farm — original instrumental arrangements: Morning, Afternoon and Evening.
+Rendered for the game using the TimGM6mb General MIDI soundfont (Tim Brechbill and contributors), distributed under GPL-2. Source and license: https://packages.debian.org/sid/timgm6mb-soundfont
