@@ -205,3 +205,63 @@
 @media(max-width:520px){.book-group{padding:10px}.book-grid{gap:5px}.book-art{height:65px;font-size:40px}.book-art .growth-sprite{width:64px;height:64px}.book-art .book-animal{height:64px}.book-card{padding:5px;gap:4px}.book-card b{font-size:12px}.book-card small{font-size:10px}.milestone-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.recipe-grid{gap:8px}.recipe-visual{height:90px;font-size:55px}.recipe-inner{padding:9px}.recipe-inner h3{font-size:19px}.recipe-inner p{font-size:12px}.recipe-ingredients span{font-size:11px;padding:5px}.visit-love{top:8px;right:8px;padding:6px 9px;min-width:90px}.bond-hearts{font-size:17px}.plot-weather{font-size:10px;max-width:105px;top:8px;right:8px}.kitchen-intro{flex-wrap:wrap}}
 .scenery .atlas.kitchen{background-image:url('assets/enclosures/kitchen.webp');background-size:cover;background-position:center;background-repeat:no-repeat}
 .recipe-visual img,.product-photo{width:100%;height:100%;object-fit:cover;display:block}.recipe-visual{height:auto;aspect-ratio:16/10}.recipe-visual img{aspect-ratio:16/10}
+
+/* Calm start screen: a grounded scene, compact navigation, and a dashboard below the map. */
+.map-world:not(.night) .map-hero{position:relative;width:100%;flex:1;min-height:clamp(245px,35vh,440px);isolation:isolate;margin:2px 0 8px}
+.map-world:not(.night) .map-hero .living-scene{position:absolute;inset:0;width:100%;height:100%;transform:none;pointer-events:none;z-index:1}
+.map-hero .map-friend{left:var(--px);top:var(--py);width:clamp(70px,var(--pw),160px);z-index:1;aspect-ratio:1/1;overflow:visible}
+.map-hero .map-friend::before{content:'';position:absolute;bottom:0;left:16%;right:16%;height:10%;border-radius:50%;background:#314b2470;filter:blur(5px);z-index:-1;pointer-events:none}
+.map-hero .friend-dog{z-index:3}
+.map-hero .map-friend .growth-sprite{height:auto;aspect-ratio:1/1}
+.map-world:not(.night) .map-hero .girl-actor{left:51%;bottom:5%;height:88%;max-height:min(42vh,385px);width:auto;z-index:2}
+.map-hero .speech{top:16%;left:4%;max-width:200px;transform:none;font-size:16px}
+.map-hero .speech strong{font-size:18px}
+.map-world .dock{margin-top:0}
+.map-world .area-label{min-width:0;flex:1}
+.map-world .area-info strong{overflow-wrap:normal}
+.home-progress .map-quick{width:100%;max-width:1120px;margin:0 0 20px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.home-progress .quick-chip{min-width:0;min-height:64px;border:1px solid white;background:#fff9e9;box-shadow:0 3px 9px #36563c18;padding:7px 8px}
+.home-progress .quick-chip span{white-space:normal;font-size:14px}.home-progress .quick-chip small{font-size:12px}
+@media(max-width:800px){
+ .map-world:not(.night) .scenery .art{width:100%;height:100%;background-image:url('assets/living/farm-portrait.webp');background-position:center;background-size:cover}
+ .map-world:not(.night) .map-hero{min-height:clamp(235px,34vh,420px);margin:5px 0 9px}
+ .map-world:not(.night) .map-hero .girl-actor{left:38%;bottom:4%;height:83%;max-height:min(32vh,270px);width:auto}
+ .map-hero .map-friend{left:var(--mx);top:var(--my)}
+ .map-hero .friend-dog{width:clamp(60px,17vw,110px)}
+ .map-hero .friend-cow,.map-hero .friend-horse{width:clamp(70px,20vw,135px)}
+ .map-hero .speech{display:none}
+ .map-world .area{min-height:78px;display:grid;grid-template-areas:"label" "status";grid-template-rows:auto auto;gap:4px;align-content:center;padding:7px 10px 9px;overflow:visible;box-shadow:0 3px 0 #73684345,0 6px 15px #263d2c1c}
+ .map-world .area .thumb{display:none}
+ .map-world .area-info{grid-area:label;padding:0;min-height:22px;gap:6px}
+ .map-world .area-info strong{font-size:clamp(14px,3.6vw,18px);line-height:1.16}
+ .map-world .area-info small{display:none}
+ .map-world .area .area-icon{font-size:22px;line-height:1;flex:none}
+ .map-world .area .done-badge{grid-area:status;position:static;justify-self:start;margin:0 0 0 28px;padding:3px 7px;font-size:11px;line-height:1.1;box-shadow:none;white-space:nowrap;background:#e8edda}
+ .map-world .area.done .done-badge{background:#d8efbf}
+ .home-progress .map-quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:16px}
+ .home-progress .quick-chip{min-height:56px}
+}
+@media(max-width:520px){
+ .map-world:not(.night){padding:10px 10px 13px}
+ .map-world .title-wrap{margin-top:12px}
+ .map-world .screen-title{font-size:clamp(28px,7.8vw,40px);line-height:1.06}
+ .map-world .title-wrap p{font-size:15px;padding:7px 12px;margin-top:8px}
+ .map-world:not(.night) .map-hero{min-height:clamp(205px,34vh,320px)}
+ .map-world:not(.night) .map-hero .girl-actor{left:37%;bottom:3%;height:84%;max-height:31vh}
+ .map-hero .friend-dog{left:51%;top:96%;width:clamp(55px,18vw,84px)}
+ .map-hero .friend-cow{left:65%;top:68%;width:clamp(61px,22vw,103px)}
+ .map-hero .friend-horse{left:81%;top:75%;width:clamp(64px,22vw,106px)}
+ .map-world .dock{padding:7px;gap:8px;border-radius:18px}
+ .map-world .area{min-height:68px;padding:6px 8px 7px}
+ .map-world .area .area-icon{font-size:20px}
+ .map-world .area .done-badge{margin-left:25px;font-size:10px}
+ .map-world .bottomline{margin-top:10px;gap:7px}
+ .home-progress .quick-chip span{font-size:12px}
+ .home-progress .quick-chip small{font-size:10px}
+}
+@media(max-height:690px) and (min-width:801px){.map-world:not(.night) .map-hero{min-height:185px}.map-world:not(.night) .map-hero .girl-actor{max-height:33vh}}
+/* Narrow screens must keep every top-bar control accessible, even with long weather names. */
+@media(max-width:440px){
+ .world .topbar{flex-wrap:wrap;justify-content:center;gap:5px}
+ .world .topbar .controls{flex-wrap:wrap;justify-content:center;max-width:100%}
+}

@@ -18,15 +18,18 @@ function mapFriend(id,kind,pose,x,y,w,mx,my,art='',label=''){
 }
 function livingScene(night=false){
  const pose=night||state.phase===2?'sleep':'happy';
- let actors=mapFriend('dog','dog',pose==='sleep'?'sleep':state.phase===0&&getProgress('home')>=1?'eat':'happy',27,55,9.5,15,36)+mapFriend('fish','fish',pose==='sleep'?'sleep':state.phase===0&&getProgress('home')>=2?'eat':'happy',88,79,8.5,86,52);
- const spots=[[70,56,9.8,82,34],[79,57,8.2,18,46],[88,57,10.2,84,43],[65,48,8.3,12,52],[75,46,8.3,69,30],[86,48,8.8,12,61],[95,53,8.2,91,61],[66,62,8.0,31,34],[96,62,8.0,68,47]];
- (night?[]:state.farm.animals.slice(0,spots.length)).forEach((a,i)=>{
-  const k=animalKinds[a.type];if(!k)return;
-  const adult=a.growth>=k.days,kind=k.adult,name=adult?k.name:k.baby;
-  let [x,y,w,mx,my]=spots[i];
-  actors+=mapFriend('animal:'+a.id,kind,night?'sleep':adultPose(a,k),x,y,w,mx,my,adult?'':cellArt(k.babyCell),'Say hello to '+name);
- });
- return '<div class="living-scene '+(night?'sleeping-scene':'')+'" aria-label="Your little farm friends"><span class="pond-ripple" aria-hidden="true"></span>'+actors+'</div>';
+ // Only three visible friends in the main scene; all owned animals remain in the farm.
+ const dogPose=pose==='sleep'?'sleep':state.phase===0&&getProgress('home')>=1?'eat':'happy';
+ let actors=mapFriend('dog','dog',dogPose,59,90,9.5,53,94);
+ if(!night){
+  const spots={cow:[68,65,12,67,65],horse:[80,71,12,83,71]};
+  for(const type of ['cow','horse']){
+   const a=state.farm.animals.find(a=>a.type===type);if(!a)continue;
+   const k=animalKinds[a.type],adult=a.growth>=k.days,name=adult?k.name:k.baby;
+   actors+=mapFriend('animal:'+a.id,k.adult,adultPose(a,k),...spots[type],adult?'':cellArt(k.babyCell),'Say hello to '+name);
+  }
+ }
+ return '<div class="living-scene '+(night?'sleeping-scene':'')+'" aria-label="Your little farm friends">'+actors+'</div>';
 }
 const petTimers=new WeakMap();
 function lifeAction(action,target){
