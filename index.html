@@ -3,6 +3,22 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e8edc8"><meta name="description" content="Neya’s gentle farm adventure. Care for animals, grow plants, and learn English.">
+<script>
+/* Remove referral tracking from the address bar without reloading or changing saved progress. */
+(() => {
+  try {
+    const url = new URL(window.location.href);
+    let changed = false;
+    for (const key of [...url.searchParams.keys()]) {
+      if (key.toLowerCase().startsWith("utm_")) {
+        url.searchParams.delete(key);
+        changed = true;
+      }
+    }
+    if (changed) window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+  } catch (_) { /* Keep the game available in browsers that restrict history changes. */ }
+})();
+</script>
 <title>Neya’s Little Farm</title>
 <link rel="stylesheet" href="style.css?v=7">
 </head>
